@@ -39,6 +39,7 @@ Si `npm` no existe en esta computadora, usa `./estudio <comando> …` en Mac y L
 | `npm run exportar -- <design.html> [--pdf] [--escala 2] [--transparente]` | PNG y PDF en `salida/`, con avisos |
 | `npm run video -- <design.html>` | MP4 de un HTML con `DURATION` y `render(t)`, sin audio |
 | `npm run --silent hyperframes -- check\|render <carpeta>` | Video elaborado, con audio o escenas |
+| `npm run respaldo [-- "<carpeta>"]` | ZIP con todas las marcas y sus diseños. Por defecto en `Respaldos del estudio`, en la carpeta personal |
 | `npm run entorno` | Comprobar la instalación |
 
 La versión de HyperFrames está en `package.json` (`config.hyperframes`) y debe coincidir con la de sus skills en `skills-lock.json`.
@@ -51,6 +52,8 @@ La versión de HyperFrames está en `package.json` (`config.hyperframes`) y debe
 
 ## Reglas
 
+- Las marcas no se suben a GitHub: `.gitignore` las excluye porque el repositorio es público. No lo cambies ni uses `git add -f` con ellas. Si te piden subirlas, explica el riesgo y ofrece un respaldo o un repositorio privado aparte.
+- Al registrar una marca y al entregar una pieza aprobada, recuerda en una línea que solo existe en esta computadora y ofrece hacer el respaldo.
 - Sin precios, cifras, testimonios, premios ni clientes inventados. Si falta un dato, pregúntalo.
 - No publiques ni envíes nada sin que yo lo apruebe.
 - Si la marca es de otra persona, recuérdame pedir permiso para usar su material.

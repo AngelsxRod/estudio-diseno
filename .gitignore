@@ -3,6 +3,11 @@ node_modules/
 .env*
 .claude/settings.local.json
 
+# Las marcas son privadas y NO se suben: respáldalas con «npm run respaldo»
+marcas/*
+!marcas/_plantilla/
+!marcas/ejemplo-zanate/
+
 # Se regeneran con los scripts
 marcas/*/piezas/*/salida/
 marcas/*/referencia/captura-*/

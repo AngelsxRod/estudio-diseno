@@ -18,6 +18,7 @@
     "pieza": "node scripts/pieza.js",
     "exportar": "node scripts/exportar.js",
     "video": "node scripts/video.js",
+    "respaldo": "node scripts/respaldo.js",
     "hyperframes": "node scripts/hyperframes.js",
     "entorno": "node scripts/entorno.js",
     "test": "node --test test/*.test.js"
@@ -25,6 +26,7 @@
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@ffprobe-installer/ffprobe": "^2.1.2",
+    "fflate": "^0.8.4",
     "fontkit": "^3.1.1",
     "playwright-core": "^1.66.1",
     "sharp": "^0.35.6"

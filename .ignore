@@ -1,0 +1,2 @@
+# Git ignora las marcas, pero los agentes de IA sí deben encontrarlas al buscar
+!marcas/*

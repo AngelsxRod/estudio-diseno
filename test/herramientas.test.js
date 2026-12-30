@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { pathToFileURL } from "node:url";
+import { strFromU8, unzipSync } from "fflate";
 import sharp from "sharp";
 import { RAIZ, formatos, slug } from "../scripts/comun.js";
 import { contraste } from "../scripts/contraste.js";
@@ -107,5 +108,31 @@ test("cada skill está completa y enlazada para Claude Code", () => {
   for (const s of readdirSync(origen)) {
     assert.match(readFileSync(join(origen, s, "SKILL.md"), "utf8"), new RegExp(`^name: ["']?${s}["']?$`, "m"));
     assert.equal(realpathSync(join(enlaces, s)), realpathSync(join(origen, s)));
+  }
+});
+
+test("las marcas no se suben, salvo la plantilla y el ejemplo", { skip: !existsSync(join(RAIZ, ".git")) }, () => {
+  const ignora = (ruta) => spawnSync("git", ["check-ignore", "-q", "--no-index", ruta], { cwd: RAIZ }).status === 0;
+  assert.ok(ignora("marcas/un-cliente/MARCA.md"));
+  assert.ok(!ignora("marcas/_plantilla/MARCA.md"));
+  assert.ok(!ignora("marcas/ejemplo-zanate/MARCA.md"));
+});
+
+test("el respaldo guarda las marcas completas", () => {
+  const marca = join(RAIZ, "marcas/zz-prueba-respaldo");
+  const destino = join(tmp, "respaldos");
+  mkdirSync(join(marca, "piezas/año/salida"), { recursive: true });
+  try {
+    writeFileSync(join(marca, "MARCA.md"), "Ñandú");
+    writeFileSync(join(marca, "piezas/año/salida/final.png"), Buffer.from([1, 2, 3]));
+    const r = spawnSync("node", [join(RAIZ, "scripts/respaldo.js"), destino], { encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    const [zip] = readdirSync(destino);
+    const contenido = unzipSync(readFileSync(join(destino, zip)));
+    assert.equal(strFromU8(contenido["zz-prueba-respaldo/MARCA.md"]), "Ñandú");
+    assert.deepEqual([...contenido["zz-prueba-respaldo/piezas/año/salida/final.png"]], [1, 2, 3]);
+    assert.ok(!Object.keys(contenido).some((n) => /^(_plantilla|ejemplo-zanate)/.test(n)));
+  } finally {
+    rmSync(marca, { recursive: true, force: true });
   }
 });

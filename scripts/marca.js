@@ -13,4 +13,5 @@ for (const archivo of ["MARCA.md", "marca.css"]) {
   const ruta = join(destino, archivo);
   writeFileSync(ruta, readFileSync(ruta, "utf8").replaceAll("{{NOMBRE}}", () => nombre));
 }
-console.log(relative(RAIZ, destino));
+console.log(`${relative(RAIZ, destino)}
+Aviso: esta marca queda solo en esta computadora; no se sube a GitHub. Haz un respaldo con: npm run respaldo`);

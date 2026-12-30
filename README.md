@@ -88,6 +88,19 @@ En `marcas` → tu marca → `piezas` → la pieza → `salida`. Hay PNG para pa
 
 El PDF trae 3 mm de sangrado, sale en RGB y sin marcas de corte. Pide a tu imprenta que lo convierta a CMYK y te muestre una prueba de color.
 
+### Haz respaldos
+
+> [!IMPORTANT]
+> Tus marcas y diseños están **solo en tu computadora**. No se suben a GitHub, para que nadie vea el trabajo de tus clientes. Si la computadora falla o borras la carpeta, se pierden.
+
+Pídele a tu IA:
+
+> Haz un respaldo de mis marcas
+
+Crea un ZIP con la fecha en la carpeta **Respaldos del estudio**, dentro de tu carpeta personal. Copia ese ZIP a la nube o a un disco externo, o pide que lo guarde ahí directamente: «haz el respaldo en mi carpeta de Google Drive».
+
+Para recuperarlo, descomprime el ZIP y pon las carpetas de tus marcas dentro de `marcas`.
+
 ## Preguntas
 
 **Algo falló.** Vuelve a ejecutar el instalador: repara lo que falte. Si sigue igual, copia el mensaje y pégaselo a tu IA.
@@ -96,9 +109,9 @@ El PDF trae 3 mm de sangrado, sale en RGB y sin marcas de corte. Pide a tu impre
 
 **Quiero cambiar de IA.** Borra la carpeta `.herramientas/agente` y ejecuta el instalador. Es una carpeta oculta: en Mac se muestra con Cmd + Shift + punto.
 
-**¿Cómo actualizo?** Descarga el ZIP de nuevo, copia tus carpetas de `marcas` a la nueva y ejecuta el instalador.
+**¿Cómo actualizo?** Descarga el ZIP de nuevo, haz un respaldo, copia tus carpetas de `marcas` a la nueva y ejecuta el instalador.
 
-**¿Cómo lo desinstalo?** Guarda tus diseños y borra la carpeta.
+**¿Cómo lo desinstalo?** Haz un respaldo y borra la carpeta.
 
 ## Para quien programa
 
