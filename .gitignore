@@ -6,3 +6,7 @@ node_modules/
 # Se regeneran con los scripts
 marcas/*/piezas/*/salida/
 marcas/*/referencia/captura-*/
+
+# Lo crea el instalador
+.herramientas/
+Abrir estudio.*

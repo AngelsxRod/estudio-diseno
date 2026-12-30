@@ -16,11 +16,14 @@
     "pieza": "node scripts/pieza.js",
     "exportar": "node scripts/exportar.js",
     "video": "node scripts/video.js",
-    "hyperframes": "DO_NOT_TRACK=1 npx -y hyperframes@$npm_package_config_hyperframes",
+    "hyperframes": "node scripts/hyperframes.js",
     "entorno": "node scripts/entorno.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "fontkit": "^3.1.1",
     "playwright-core": "^1.66.1",
     "sharp": "^0.35.6"
   },

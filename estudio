@@ -1,0 +1,7 @@
+#!/bin/sh
+# ./estudio abrir            abre el agente de IA
+# ./estudio exportar <…>     cualquier comando de package.json
+raiz=$(cd "$(dirname "$0")" && pwd)
+PATH="$raiz/.herramientas/node/bin:$PATH"; export PATH
+if ! command -v node >/dev/null; then echo "Falta instalar el estudio. Mira el README."; exit 1; fi
+exec node "$raiz/scripts/estudio.js" "$@"

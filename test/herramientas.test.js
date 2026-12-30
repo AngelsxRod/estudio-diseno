@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
+import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import { RAIZ, formatos, slug } from "../scripts/comun.js";
 import { contraste } from "../scripts/contraste.js";
@@ -13,7 +14,7 @@ const tmp = mkdtempSync(join(tmpdir(), "estudio-test-"));
 after(() => rmSync(tmp, { recursive: true, force: true }));
 const exportar = (nombre, cuerpo, ...opciones) => {
   const html = join(tmp, `${nombre}.html`);
-  writeFileSync(html, `<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="${join(RAIZ, "base/lienzo.css")}">${cuerpo}`);
+  writeFileSync(html, `<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="${pathToFileURL(join(RAIZ, "base/lienzo.css"))}">${cuerpo}`);
   return spawnSync("node", [join(RAIZ, "scripts/exportar.js"), html, ...opciones], { encoding: "utf8" });
 };
 

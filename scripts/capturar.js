@@ -1,9 +1,8 @@
 // Extrae logo, colores, fuentes, textos y pantallazos de una web:
 // npm run capturar -- <marca> <url>
-import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join, relative } from "node:path";
-import { HYPERFRAMES, RAIZ, carpetaMarca, salir, slug } from "./comun.js";
+import { HYPERFRAMES, RAIZ, carpetaMarca, npm, salir, slug } from "./comun.js";
 
 const [marca, direccion] = process.argv.slice(2);
 if (!marca || !direccion) salir("Uso: npm run capturar -- <marca> <url>");
@@ -13,7 +12,7 @@ const destino = join(carpetaMarca(marca), "referencia", `captura-${slug(url.host
 if (existsSync(destino)) salir(`Ya existe ${relative(RAIZ, destino)}. Bórrala para capturar de nuevo.`);
 
 // --skip-vision: las imágenes no se envían a ningún servicio de IA
-const r = spawnSync("npx", ["-y", `hyperframes@${HYPERFRAMES}`, "capture", url.href, "-o", destino,
+const r = npm("npx", ["-y", `hyperframes@${HYPERFRAMES}`, "capture", url.href, "-o", destino,
   "--skip-vision", "--max-screenshots", "10", "--json"],
   { encoding: "utf8", env: { ...process.env, DO_NOT_TRACK: "1" }, maxBuffer: 64 * 1024 * 1024 });
 const tokens = join(destino, "extracted/tokens.json");

@@ -1,22 +1,18 @@
-// Comprueba que la computadora tiene lo necesario: npm run entorno
+// Comprueba que todo lo necesario funciona: npm run entorno
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { RAIZ } from "./comun.js";
-import { chromium } from "playwright-core";
+import { RAIZ, buscarNavegador } from "./comun.js";
 
-let falta = false;
-const informe = (ok, nombre, ayuda) => {
-  console.log(`${ok ? "✓" : "✗"} ${nombre}${ok ? "" : `: ${ayuda}`}`);
-  falta ||= !ok;
+const informe = (ok, nombre) => {
+  console.log(`  ${ok ? "✓" : "✗"} ${nombre}`);
+  if (!ok) process.exitCode = 1;
 };
-informe(Number(process.versions.node.split(".")[0]) >= 22, `Node ${process.versions.node}`, "se necesita la versión 22 o superior");
-const chrome = await chromium.launch({ channel: "chrome" }).then((n) => n.close().then(() => true), () => false);
-informe(chrome, "Google Chrome", "instálalo desde google.com/chrome");
-informe(spawnSync("ffmpeg", ["-version"]).status === 0, "FFmpeg (video)", "brew install ffmpeg");
-
+informe(Number(process.versions.node.split(".")[0]) >= 22, "Motor del estudio (Node 22 o superior)");
+const navegador = await buscarNavegador();
+informe(navegador, "Navegador para dibujar y exportar");
+await navegador?.close();
+informe(["ffmpeg", "ffprobe"].every((p) => spawnSync(p, ["-version"]).status === 0), "Exportación de video");
 const skills = readdirSync(join(RAIZ, ".agents/skills"));
-const sinEnlace = skills.filter((s) => !existsSync(join(RAIZ, ".claude/skills", s, "SKILL.md")));
-informe(!sinEnlace.length, `${skills.length} skills enlazadas para Claude Code`,
-  `faltan ${sinEnlace.join(", ")}. En Windows, activa los enlaces simbólicos de Git y vuelve a clonar`);
-process.exitCode = falta ? 1 : 0;
+informe(skills.every((s) => existsSync(join(RAIZ, ".claude/skills", s, "SKILL.md"))), `${skills.length} guías de diseño para la IA`);
+if (process.exitCode) console.log("  Para reparar lo que falta, vuelve a ejecutar el instalador.");

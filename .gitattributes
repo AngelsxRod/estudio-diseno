@@ -3,3 +3,5 @@
 
 # Copias exactas de terceros
 .agents/** -text
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
