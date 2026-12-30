@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.env*
+.claude/settings.local.json
+
+# Se regeneran con los scripts
+marcas/*/piezas/*/salida/
+marcas/*/referencia/captura-*/

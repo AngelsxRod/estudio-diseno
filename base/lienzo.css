@@ -1,0 +1,26 @@
+/* Base común a todas las marcas: el lienzo y los formatos. No lleva colores ni fuentes de nadie. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{display:flex;flex-wrap:wrap;gap:40px;padding:40px;background:#888;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+img,svg{display:block;max-width:100%}
+
+/* Cada .canvas es una imagen exportada: <section class="canvas" data-formato="post" data-name="portada"> */
+.canvas{position:relative;overflow:hidden;flex:none}
+
+/* Pantalla */
+[data-formato="post"]{width:1080px;height:1080px}
+[data-formato="vertical"]{width:1080px;height:1350px}
+[data-formato="story"]{width:1080px;height:1920px}
+[data-formato="enlace"]{width:1200px;height:630px}
+[data-formato="horizontal"]{width:1600px;height:900px}
+[data-formato="miniatura"]{width:1280px;height:720px}
+[data-formato="diapositiva"]{width:1920px;height:1080px}
+[data-formato="portada-linkedin"]{width:1584px;height:396px}
+[data-formato="portada-facebook"]{width:1640px;height:624px}
+[data-formato="portada-youtube"]{width:2560px;height:1440px}
+
+/* Impresión: la medida ya incluye 3 mm de sangrado por lado, salvo «carta» */
+[data-formato="tarjeta"]{width:91mm;height:61mm;--impresion:1}
+[data-formato="volante"]{width:154mm;height:216mm;--impresion:1}
+[data-formato="afiche"]{width:303mm;height:426mm;--impresion:1}
+[data-formato="carta"]{width:215.9mm;height:279.4mm;--impresion:1}

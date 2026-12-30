@@ -1,0 +1,28 @@
+{
+  "enabledPlugins": {
+    "example-skills@anthropic-agent-skills": true,
+    "impeccable@impeccable": true,
+    "hyperframes@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "anthropic-agent-skills": {
+      "source": { "source": "github", "repo": "anthropics/skills" }
+    },
+    "impeccable": {
+      "source": { "source": "github", "repo": "pbakaus/impeccable" }
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run marca:*)",
+      "Bash(npm run paleta:*)",
+      "Bash(npm run fuente:*)",
+      "Bash(npm run contraste:*)",
+      "Bash(npm run pieza:*)",
+      "Bash(npm run exportar:*)",
+      "Bash(npm run video:*)",
+      "Bash(npm run entorno)",
+      "Bash(npm test)"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "estudio-diseno",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estudio para crear piezas gráficas de cualquier marca con Claude Code",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "marca": "node scripts/marca.js",
+    "capturar": "node scripts/capturar.js",
+    "paleta": "node scripts/paleta.js",
+    "fuente": "node scripts/fuente.js",
+    "contraste": "node scripts/contraste.js",
+    "pieza": "node scripts/pieza.js",
+    "exportar": "node scripts/exportar.js",
+    "video": "node scripts/video.js",
+    "hyperframes": "DO_NOT_TRACK=1 npx -y hyperframes@$npm_package_config_hyperframes",
+    "entorno": "node scripts/entorno.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  },
+  "config": {
+    "hyperframes": "0.8.61"
+  }
+}
