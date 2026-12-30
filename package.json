@@ -2,7 +2,7 @@
   "name": "estudio-diseno",
   "version": "1.0.0",
   "private": true,
-  "description": "Estudio para crear piezas gráficas de cualquier marca con Claude Code",
+  "description": "Estudio para crear piezas gráficas de cualquier marca con agentes de IA",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -18,7 +18,7 @@
     "video": "node scripts/video.js",
     "hyperframes": "DO_NOT_TRACK=1 npx -y hyperframes@$npm_package_config_hyperframes",
     "entorno": "node scripts/entorno.js",
-    "test": "node --test"
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "playwright-core": "^1.66.1",

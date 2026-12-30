@@ -18,7 +18,7 @@ const r = spawnSync("npx", ["-y", `hyperframes@${HYPERFRAMES}`, "capture", url.h
   { encoding: "utf8", env: { ...process.env, DO_NOT_TRACK: "1" }, maxBuffer: 64 * 1024 * 1024 });
 const tokens = join(destino, "extracted/tokens.json");
 if (r.status !== 0 || !existsSync(tokens)) salir(`La captura falló.\n${r.stderr || r.stdout || r.error?.message}`);
-// Son instrucciones para hacer videos; aquí Claude las leería como si fueran del proyecto
+// Son instrucciones para hacer videos; aquí el agente las leería como si fueran del proyecto
 for (const archivo of ["CLAUDE.md", "AGENTS.md", ".cursorrules"]) rmSync(join(destino, archivo), { force: true });
 
 const datos = JSON.parse(readFileSync(tokens, "utf8"));

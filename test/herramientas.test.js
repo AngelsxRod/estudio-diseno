@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -63,4 +63,14 @@ test("falla si falta una imagen", () => {
   const r = exportar("rota", '<section class="canvas" data-formato="post"><img src="no-existe.png"></section>');
   assert.equal(r.status, 1);
   assert.match(r.stderr, /no-existe\.png/);
+});
+
+test("cada skill está completa y enlazada para Claude Code", () => {
+  const origen = join(RAIZ, ".agents/skills");
+  const enlaces = join(RAIZ, ".claude/skills");
+  assert.deepEqual(readdirSync(enlaces).sort(), readdirSync(origen).sort());
+  for (const s of readdirSync(origen)) {
+    assert.match(readFileSync(join(origen, s, "SKILL.md"), "utf8"), new RegExp(`^name: ["']?${s}["']?$`, "m"));
+    assert.equal(realpathSync(join(enlaces, s)), realpathSync(join(origen, s)));
+  }
 });

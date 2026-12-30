@@ -1,24 +1,33 @@
 # Estudio de diseño
 
-Proyecto de [Claude Code](https://code.claude.com) para crear piezas gráficas de cualquier marca: redes, impresos, presentaciones, logos y video. Cada marca vive en su carpeta con su identidad, y todas comparten las mismas herramientas.
+Proyecto para crear piezas gráficas de cualquier marca: redes, impresos, presentaciones, logos y video. Cada marca vive en su carpeta con su identidad, y todas comparten las mismas herramientas. Funciona con cualquier agente de IA que lea archivos y ejecute comandos: Claude Code, Codex, OpenCode y otros.
 
 ## Instalación
 
-Necesitas Node 22 o superior, Google Chrome, Claude Code y, para video, FFmpeg (`brew install ffmpeg`).
+Necesitas Node 22 o superior, Google Chrome y, para video, FFmpeg (`brew install ffmpeg`).
 
 ```sh
 npm install
-claude plugin marketplace add anthropics/skills
-claude plugin marketplace add pbakaus/impeccable
-claude plugin install example-skills@anthropic-agent-skills --scope project
-claude plugin install impeccable@impeccable --scope project
-claude plugin install hyperframes@claude-plugins-official --scope project
 npm run entorno
 ```
 
+Las skills ya vienen en el repositorio; no hay que instalar plugins.
+
+## Agentes
+
+Abre el tuyo en esta carpeta: `claude`, `codex`, `opencode` u otro.
+
+| Agente | Instrucciones | Skills |
+| --- | --- | --- |
+| Codex, OpenCode | `AGENTS.md` | `.agents/skills` |
+| Claude Code | `CLAUDE.md`, que importa `AGENTS.md` | `.claude/skills`, enlaces a `.agents/skills` |
+| Otros | `AGENTS.md`; si no lo cargan solos, pídeles que lo lean | `.agents/skills` |
+
+La calidad depende también del modelo. Usa uno que pueda ver imágenes: sin eso no puede revisar sus propios diseños. Si el agente trabaja con permisos restringidos, tendrá que pedirte autorización para abrir Chrome y usar internet.
+
 ## Uso
 
-Abre `claude` en esta carpeta y pídelo con tus palabras:
+Pídelo con tus palabras:
 
 - «Registra esta marca: https://ejemplo.com»
 - «Este es el logo de una cafetería y su menú en PDF, arma la marca»
@@ -27,14 +36,16 @@ Abre `claude` en esta carpeta y pídelo con tus palabras:
 
 Los archivos finales quedan en `marcas/<marca>/piezas/<pieza>/salida/`. Esa carpeta y las capturas de webs no se suben al repositorio porque se regeneran.
 
-Los comandos están en [CLAUDE.md](CLAUDE.md) y los formatos en [base/lienzo.css](base/lienzo.css).
+Los comandos están en [AGENTS.md](AGENTS.md) y los formatos en [base/lienzo.css](base/lienzo.css).
 
-## Plugins opcionales
+## Skills de terceros
 
-Necesitan una cuenta en cada servicio, así que no vienen activados. Para sumar uno: `claude plugin install <plugin>@claude-plugins-official --scope project`.
+Copiadas sin cambios, con licencia Apache 2.0. El commit de cada una está en `skills-lock.json`. Las licencias están junto a cada skill o en `.agents/licencias`.
 
-| Plugin | Cuándo sirve |
+| Origen | Skills |
 | --- | --- |
-| `figma` | La marca o las piezas están en Figma |
-| `canva` | El cliente necesita editar en Canva |
-| `adobe-for-creativity` | Quitar fondos, retocar fotos y vectorizar |
+| [anthropics/skills](https://github.com/anthropics/skills) | `canvas-design`, `algorithmic-art`, `frontend-design` |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `impeccable` |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | `hyperframes*`, `media-use`, `general-video`, `motion-graphics` |
+
+Figma, Canva y Adobe se pueden conectar aparte con una cuenta en cada servicio, desde la configuración de tu agente.
