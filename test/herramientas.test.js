@@ -60,6 +60,40 @@ test("avisa de fuentes sin cargar y texto fuera del lienzo", () => {
   assert.match(r.stderr, /se sale del lienzo: «Demasiado largo»/);
 });
 
+test("las técnicas dibujan y leen los píxeles", async () => {
+  const r = exportar("tecnicas", `<section class="canvas" data-formato="post" data-name="t" style="background:#fff"><canvas id="c" style="width:1080px;height:1080px"></canvas></section>
+    <script src="${pathToFileURL(join(RAIZ, "base/tecnicas.js"))}"></script><script>
+    const l = Tecnicas.lienzo(c), d = Tecnicas.densidad(l.w, l.h, (x) => x.fillRect(300, 300, 480, 480));
+    Tecnicas.semitono(l, d); Tecnicas.lineas(l, d); Tecnicas.contornos(l, d); Tecnicas.desgastar(l);
+    Tecnicas.repartir(l, d, (x, y, r) => l.ctx.fillRect(x, y, r, r)); c.style.clipPath = Tecnicas.rasgar(1080, 1080);
+    </script>`);
+  assert.equal(r.status, 0, r.stderr);
+  const { channels } = await sharp(join(tmp, "salida/t.png")).stats();
+  assert.ok(channels[0].mean > 100 && channels[0].mean < 250, `media ${channels[0].mean}`);
+});
+
+test("video a MP4", () => {
+  const html = join(tmp, "video.html");
+  writeFileSync(html, `<!DOCTYPE html><section class="canvas" style="width:320px;height:180px;background:red"></section><script>const DURATION = 0.4; function render(t) {}</script>`);
+  const r = spawnSync("node", [join(RAIZ, "scripts/video.js"), html], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(existsSync(join(tmp, "salida/pieza.mp4")));
+});
+
+test("trazar y probar un logo", () => {
+  const logo = join(RAIZ, "marcas/ejemplo-zanate/logos/prueba-test.svg");
+  try {
+    const r = spawnSync("node", [join(RAIZ, "scripts/trazar.js"), "ejemplo-zanate", "Familjen Grotesk", "700", "Ñu", "--salida", "logos/prueba-test.svg"], { encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(readFileSync(logo, "utf8").match(/<path/g).length, 2);
+    const p = spawnSync("node", [join(RAIZ, "scripts/probar-logo.js"), logo], { encoding: "utf8" });
+    assert.equal(p.status, 0, p.stderr);
+  } finally {
+    rmSync(logo, { force: true });
+    rmSync(logo.replace(".svg", "-pruebas.png"), { force: true });
+  }
+});
+
 test("falla si falta una imagen", () => {
   const r = exportar("rota", '<section class="canvas" data-formato="post"><img src="no-existe.png"></section>');
   assert.equal(r.status, 1);

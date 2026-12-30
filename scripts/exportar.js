@@ -26,7 +26,7 @@ pagina.on("pageerror", (e) => errores.push(`Error de JavaScript: ${e.message}`))
 await pagina.goto(pathToFileURL(html).href, { waitUntil: "networkidle" });
 await pagina.evaluate(() => document.fonts.ready);
 if (values.transparente)
-  await pagina.addStyleTag({ content: "html,body{background:transparent!important}" });
+  await pagina.addStyleTag({ content: "html,body,.canvas{background:transparent!important}" });
 
 const { lienzos, avisos } = await pagina.evaluate(() => {
   const avisos = new Set();
@@ -63,6 +63,8 @@ if (repetidos.length) errores.push(`Nombres repetidos en data-name: ${[...new Se
 if (!errores.length) {
   for (const [i, l] of lienzos.entries()) {
     const archivo = join(salida, `${l.nombre}.png`);
+    // Las medidas en mm no caen en píxeles exactos: así el borde no muestra el gris de la mesa
+    await pagina.evaluate((n) => { document.body.style.background = getComputedStyle(document.querySelectorAll(".canvas")[n]).backgroundColor; }, i);
     await pagina.locator(".canvas").nth(i).screenshot({ path: archivo, omitBackground: values.transparente });
     console.log(relative(RAIZ, archivo));
   }

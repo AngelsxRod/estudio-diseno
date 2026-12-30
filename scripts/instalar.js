@@ -75,7 +75,7 @@ if (agente !== "ninguno") {
     writeFileSync(join(RAIZ, lanzador), '@echo off\r\nchcp 65001 >nul\r\ncd /d "%~dp0"\r\ncall estudio.cmd abrir\r\nif errorlevel 1 pause\r\n');
   } else if (process.platform === "darwin") {
     lanzador = "Abrir estudio.command";
-    writeFileSync(join(RAIZ, lanzador), '#!/bin/sh\ncd "$(dirname "$0")" && clear && exec ./estudio abrir\n', { mode: 0o755 });
+    writeFileSync(join(RAIZ, lanzador), '#!/bin/sh\ncd "$(dirname "$0")" && clear && exec sh ./estudio abrir\n', { mode: 0o755 });
   } else {
     lanzador = "Estudio de diseño, en el menú de aplicaciones";
     const menu = join(process.env.XDG_DATA_HOME || join(homedir(), ".local/share"), "applications");

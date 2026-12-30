@@ -13,13 +13,9 @@ Ten claro: qué debe entender o hacer quien la vea, dónde la verá, el formato 
 
 ## 2. Idea
 
-Escribe en una frase la idea visual que solo sirve para este mensaje y esta marca. Si serviría igual para otro negocio cambiando el logo, busca otra. Decide:
+Usa la skill `direccion-de-arte` para encontrarla. En un cambio menor o un formato nuevo de una pieza aprobada, basta con mantener su idea.
 
-- Un único punto de entrada: qué se ve primero, segundo y tercero.
-- Qué ocupa el espacio: tipografía, foto, ilustración o forma. Que una mande.
-- Cómo aparece el gesto propio de la marca.
-
-No uses plantillas ni repitas la composición de la pieza anterior. Evita lo genérico: degradados morados, tarjetas redondeadas con icono, brillos, emojis de adorno, todo centrado. En carruseles, varía la composición dentro de un mismo sistema y haz que la primera lámina funcione sola.
+Antes de componer ten por escrito la idea en una frase, qué se ve primero, segundo y tercero, y dónde está la exageración. No repitas la composición de la pieza anterior. En carruseles, varía dentro de un mismo sistema y haz que la primera lámina funcione sola.
 
 ## 3. Componer
 

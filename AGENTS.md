@@ -1,26 +1,30 @@
 # Estudio de diseño
 
-Proyecto para crear piezas gráficas de cualquier marca: redes, impresos, presentaciones, logos y video. Responde en español.
+Proyecto para crear piezas gráficas de cualquier marca: redes, impresos, presentaciones, logos y video. Responde en español. Quien lo usa suele ser diseñador, no programador: habla de diseño, no de código, ejecuta tú los comandos y entrega siempre la ruta de los archivos finales.
 
 Sirve con cualquier agente de IA. Estas instrucciones y las skills son las mismas para todos; no agregues nada que dependa de uno solo.
 
 ## Estructura
 
 - `marcas/<marca>/`: todo lo de una marca. `MARCA.md` (identidad y reglas), `marca.css` (colores y fuentes), `logos`, `fonts`, `imagenes`, `referencia` y `piezas`.
-- `base/lienzo.css`: lienzo y formatos. Es la única lista de formatos; si falta uno, se agrega ahí.
+- `base/lienzo.css`: lienzo y formatos. Es la única lista de formatos; si falta uno, se agrega ahí. `base/tecnicas.js`: tramas, grabado, contornos, rasgados y otras técnicas.
+- `marcas/ejemplo-zanate`: marca ficticia que muestra el nivel esperado. Mira cómo está hecha, pero no copies su estilo.
 - `.agents/skills/`: skills. `.claude/skills` solo tiene enlaces a esa carpeta, para Claude Code.
 - `scripts/`: herramientas. `marcas/_plantilla`: punto de partida de `npm run marca`.
 
 ## Flujo
 
 1. Marca nueva o sin `MARCA.md` completo: skill `nueva-marca`.
-2. Cualquier pieza: skill `nueva-pieza`.
+2. Renovar una marca o un logo que ya existe: skill `rebranding`.
+3. Cualquier pieza: skill `nueva-pieza`, que busca la idea con `direccion-de-arte`. Usa esta última sola cuando pidan propuestas, indicaciones o algo fuera de lo común.
 
 Si tu herramienta no carga skills sola, abre `.agents/skills/<skill>/SKILL.md` y síguelo.
 
 Antes de diseñar, lee el `MARCA.md` de esa marca. No mezcles logos, colores, fuentes ni voz entre marcas. La identidad de la marca manda sobre los estilos por defecto de cualquier skill.
 
 ## Comandos
+
+Si `npm` no existe en esta computadora, usa `./estudio <comando> …` en Mac y Linux o `.\estudio.cmd <comando> …` en Windows, sin `npm run` ni `--`. Si algo falla por falta de instalación, el usuario debe ejecutar el instalador del README.
 
 | Comando | Para qué |
 | --- | --- |
@@ -29,6 +33,8 @@ Antes de diseñar, lee el `MARCA.md` de esa marca. No mezcles logos, colores, fu
 | `npm run paleta -- <imagen>` | Colores dominantes de un logo o foto |
 | `npm run fuente -- <marca> "<familia>" 400 700 [--italica]` | Descargar una fuente de Google Fonts con su licencia |
 | `npm run contraste -- <marca>` o `-- "#fff" "#123456"` | Contraste entre colores |
+| `npm run trazar -- <marca> "<familia>" <peso> "<texto>"` | Texto a trazos SVG, una letra por trazo, para logos |
+| `npm run probar-logo -- <logo.svg>` | Lámina de pruebas: tamaños, una tinta, perfil, sello |
 | `npm run pieza -- <marca> <pieza> [formato] [cantidad]` | Crear `design.html` |
 | `npm run exportar -- <design.html> [--pdf] [--escala 2] [--transparente]` | PNG y PDF en `salida/`, con avisos |
 | `npm run video -- <design.html>` | MP4 de un HTML con `DURATION` y `render(t)`, sin audio |

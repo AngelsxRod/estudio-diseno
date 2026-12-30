@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>rebranding</title>
+<link rel="stylesheet" href="../../../../base/lienzo.css">
+<link rel="stylesheet" href="../../marca.css">
+<style>
+.tinta{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.uno{display:grid;grid-template-columns:560px 1fr}
+.uno>div{position:relative;padding:64px}.uno .antes{background:#fff}
+.uno span{font-size:28px;font-weight:700}
+.antes img{position:absolute;left:64px;top:372px;width:400px}
+.despues img{position:absolute;left:64px;top:330px;width:900px}
+.uno p{position:absolute;left:64px;bottom:64px;font-size:28px;line-height:1.36;max-width:860px}.antes p{max-width:430px!important}
+.dos{display:grid;grid-template-columns:repeat(4,400px);grid-template-rows:450px 450px}
+.dos>div{position:relative;overflow:hidden;display:grid;place-items:center}
+.onda{grid-column:span 2;grid-row:span 2;background:var(--lata)}
+.ojo{position:absolute;border-radius:50%;background:var(--ojo);left:400px;top:616px;width:372px;height:372px;transform:translate(-50%,-50%);display:grid;place-items:center}
+.ojo i{width:160px;height:160px;border-radius:50%;background:var(--pluma);transform:translateX(44px)}
+.dos h2{font-size:52px;padding:0 40px;justify-self:start}
+</style>
+</head>
+<body>
+<section class="canvas uno" data-formato="horizontal" data-name="lamina-01">
+<div class="antes"><span>Antes</span><img src="../../logos/antes.svg" alt=""><p>Podía ser de cualquier taller: un círculo, una onda y un degradado.</p></div>
+<div class="despues"><span>Después</span><img src="../../logos/zanate.svg" alt="Zanate"><p>El zanate repite y tuerce lo que oye. La onda deja de ser un icono y pasa a ser lo que les ocurre a las letras.</p></div>
+</section>
+<section class="canvas dos" data-formato="horizontal" data-name="lamina-02">
+<div class="onda"><canvas class="tinta" id="v0"></canvas><canvas class="tinta" id="g0"></canvas><div class="ojo"><i></i></div></div>
+<div style="background:var(--ojo)"><img src="../../logos/zanate-una-tinta.svg" width="300" alt=""></div>
+<div style="background:var(--pluma)"><img src="../../logos/zanate-claro.svg" width="300" alt=""></div>
+<div style="background:var(--violeta);color:#fff"><h2>Si zumba, tráelo.</h2></div>
+<div style="background:var(--verde)"><img src="../../logos/zanate-simbolo.svg" width="230" alt=""></div>
+</section>
+<script src="../../../../base/tecnicas.js"></script>
+<script src="../../tornasol.js"></script>
+<script>
+document.fonts.load('400 300px "Dela Gothic One"').then(() => {
+  tornasol(v0, g0, [{ texto: "BZ", x: -20, y: -20, ancho: 850, alto: 350 }, { texto: "O", x: 14, y: 350, ancho: 772, alto: 530 }], { x: 400, y: 616 }, { paso: 8.5 });
+});
+</script>
+</body>
+</html>

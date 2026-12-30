@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>noche-de-ruido</title>
+<link rel="stylesheet" href="../../../../base/lienzo.css">
+<link rel="stylesheet" href="../../marca.css">
+<style>
+.tinta{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.ojo{position:absolute;border-radius:50%;background:var(--ojo);display:grid;place-items:center}
+.pupila{border-radius:50%;background:var(--pluma);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ojo{left:50%;top:565px;width:282px;height:282px;transform:translate(-50%,-50%)}
+.pupila{width:226px;height:226px;transform:translateX(9px)}
+.pupila h1{font-size:23px;line-height:1.02}.pupila p{font-size:12.5px;margin-top:9px;line-height:1.28}.pupila b{color:var(--ojo);font-size:15px}
+.pie{position:absolute;left:32px;right:32px;bottom:27px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700}
+.pie img{width:118px}
+</style>
+</head>
+<body>
+<section class="canvas" data-formato="volante" data-name="noche-de-ruido">
+<canvas class="tinta" id="v0"></canvas><canvas class="tinta" id="g0"></canvas>
+<div class="ojo"><div class="pupila"><h1>Noche<br>de ruido</h1><p>Trae tu aparato<br>descompuesto.<br>Sale sonando.</p><p><b>Viernes, 7 p. m.</b></p></div></div>
+<div class="pie"><img src="../../logos/zanate.svg" alt="Zanate"><span>Taller de sonido, zona 1</span></div>
+</section>
+<script src="../../../../base/tecnicas.js"></script>
+<script src="../../tornasol.js"></script>
+<script>
+document.fonts.load('400 300px "Dela Gothic One"').then(() => {
+  tornasol(v0, g0, [
+    { texto: "RU", x: -16, y: -14, ancho: 616, alto: 200 },
+    { texto: "ID", x: -10, y: 198, ancho: 604, alto: 174 },
+    { texto: "O", x: 8, y: 384, ancho: 566, alto: 362 },
+  ], { x: 291, y: 565 }, { paso: 5.6 });
+});
+</script>
+</body>
+</html>

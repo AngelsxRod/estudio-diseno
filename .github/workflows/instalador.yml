@@ -2,7 +2,7 @@ name: Instalador
 on:
   workflow_dispatch:
   push:
-    paths: [instalar.*, "Instalar*", estudio*, "scripts/**", "test/**", package*.json, .github/workflows/instalador.yml]
+    paths: [instalar.*, "Instalar*", estudio*, "scripts/**", "base/**", "test/**", package*.json, .github/workflows/instalador.yml]
 permissions:
   contents: read
 jobs:
@@ -20,9 +20,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: cmd
         run: call "Instalar en Windows.cmd" --agente opencode
+      # Sin Chrome, para comprobar que el instalador trae su propio navegador
       - name: Instalar en Linux
         if: runner.os == 'Linux'
-        run: sh instalar.sh --agente opencode
+        run: |
+          sudo rm -rf /opt/google/chrome /usr/bin/google-chrome*
+          sh instalar.sh --agente opencode
       - name: Usar el estudio en Windows
         if: runner.os == 'Windows'
         shell: cmd
@@ -30,6 +33,7 @@ jobs:
           call estudio.cmd marca "Café Ñandú" || exit /b 1
           call estudio.cmd pieza cafe-nandu tarjeta tarjeta || exit /b 1
           call estudio.cmd exportar marcas/cafe-nandu/piezas/tarjeta/design.html || exit /b 1
+          call estudio.cmd capturar cafe-nandu example.com || exit /b 1
           call estudio.cmd abrir --version || exit /b 1
       - name: Usar el estudio en Linux
         if: runner.os == 'Linux'
@@ -37,5 +41,6 @@ jobs:
           ./estudio marca "Café Ñandú"
           ./estudio pieza cafe-nandu tarjeta tarjeta
           ./estudio exportar marcas/cafe-nandu/piezas/tarjeta/design.html
+          ./estudio capturar cafe-nandu example.com
           ./estudio abrir --version
       - run: npm test

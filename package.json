@@ -13,6 +13,8 @@
     "paleta": "node scripts/paleta.js",
     "fuente": "node scripts/fuente.js",
     "contraste": "node scripts/contraste.js",
+    "trazar": "node scripts/trazar.js",
+    "probar-logo": "node scripts/probar-logo.js",
     "pieza": "node scripts/pieza.js",
     "exportar": "node scripts/exportar.js",
     "video": "node scripts/video.js",
