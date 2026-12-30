@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>portada</title>
+<link rel="stylesheet" href="../../../../base/lienzo.css">
+<link rel="stylesheet" href="../../marca.css">
+<style>
+.logo{position:absolute;inset:0}
+.logo svg{width:100%;height:100%}
+h1{position:absolute;left:930px;top:72px;font-size:50px}
+</style>
+</head>
+<body>
+<section class="canvas" data-formato="horizontal" data-name="portada">
+  <div class="logo"></div>
+  <h1>Estudio abierto para<br>diseñar con IA.<br>Tú jalas la cuerda.</h1>
+</section>
+<script src="../../cuerda.js"></script>
+<script>
+document.querySelector(".logo").innerHTML = cuerda({ sube: 760, desde: -400, hasta: 2600, caja: [-340, -1510, 2880, 1620] });
+</script>
+</body>
+</html>

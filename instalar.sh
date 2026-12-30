@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 NODE=26.15.1
 
 echo
-echo "  Estudio de diseño: instalación"
+echo "  Tilinte: instalación"
 echo "  Tarda unos minutos. No cierres esta ventana."
 echo
 

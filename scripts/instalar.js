@@ -71,18 +71,18 @@ if (agente !== "ninguno") {
   writeFileSync(archivo, agente);
   // Creado en esta computadora, el sistema no lo bloquea como a los archivos descargados
   if (windows) {
-    lanzador = "Abrir estudio.cmd";
+    lanzador = "Abrir Tilinte.cmd";
     writeFileSync(join(RAIZ, lanzador), '@echo off\r\nchcp 65001 >nul\r\ncd /d "%~dp0"\r\ncall estudio.cmd abrir\r\nif errorlevel 1 pause\r\n');
   } else if (process.platform === "darwin") {
-    lanzador = "Abrir estudio.command";
+    lanzador = "Abrir Tilinte.command";
     writeFileSync(join(RAIZ, lanzador), '#!/bin/sh\ncd "$(dirname "$0")" && clear && exec sh ./estudio abrir\n', { mode: 0o755 });
   } else {
-    lanzador = "Estudio de diseño, en el menú de aplicaciones";
+    lanzador = "Tilinte, en el menú de aplicaciones";
     const menu = join(process.env.XDG_DATA_HOME || join(homedir(), ".local/share"), "applications");
     mkdirSync(menu, { recursive: true });
     const ruta = join(RAIZ, "estudio").replace(/[\\"`$]/g, "\\$&").replaceAll("\\", "\\\\").replaceAll("%", "%%");
-    writeFileSync(join(menu, "estudio-diseno.desktop"),
-      `[Desktop Entry]\nType=Application\nName=Estudio de diseño\nExec="${ruta}" abrir\nTerminal=true\nCategories=Graphics;\n`);
+    writeFileSync(join(menu, "tilinte.desktop"),
+      `[Desktop Entry]\nType=Application\nName=Tilinte\nExec="${ruta}" abrir\nTerminal=true\nCategories=Graphics;\n`);
   }
 }
 

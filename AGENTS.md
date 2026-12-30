@@ -1,6 +1,6 @@
-# Estudio de diseño
+# Tilinte
 
-Proyecto para crear piezas gráficas de cualquier marca: redes, impresos, presentaciones, logos y video. Responde en español. Quien lo usa suele ser diseñador, no programador: habla de diseño, no de código, ejecuta tú los comandos y entrega siempre la ruta de los archivos finales.
+Estudio de diseño para crear piezas gráficas de cualquier marca: redes, impresos, presentaciones, logos y video. Responde en español. Quien lo usa suele ser diseñador, no programador: habla de diseño, no de código, ejecuta tú los comandos y entrega siempre la ruta de los archivos finales.
 
 Sirve con cualquier agente de IA. Estas instrucciones y las skills son las mismas para todos; no agregues nada que dependa de uno solo.
 
@@ -9,6 +9,7 @@ Sirve con cualquier agente de IA. Estas instrucciones y las skills son las misma
 - `marcas/<marca>/`: todo lo de una marca. `MARCA.md` (identidad y reglas), `marca.css` (colores y fuentes), `logos`, `fonts`, `imagenes`, `referencia` y `piezas`.
 - `base/lienzo.css`: lienzo y formatos. Es la única lista de formatos; si falta uno, se agrega ahí. `base/tecnicas.js`: tramas, grabado, contornos, rasgados y otras técnicas.
 - `marcas/ejemplo-zanate`: marca ficticia que muestra el nivel esperado. Mira cómo está hecha, pero no copies su estilo.
+- `marcas/tilinte`: marca de este proyecto. Es pública, como el ejemplo.
 - `.agents/skills/`: skills. `.claude/skills` solo tiene enlaces a esa carpeta, para Claude Code.
 - `scripts/`: herramientas. `marcas/_plantilla`: punto de partida de `npm run marca`.
 

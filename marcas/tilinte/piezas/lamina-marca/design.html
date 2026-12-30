@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>lamina-marca</title>
+<link rel="stylesheet" href="../../../../base/lienzo.css">
+<link rel="stylesheet" href="../../marca.css">
+<style>
+.logo{position:absolute;left:0;top:0;width:1600px;height:480px}
+.logo svg{width:100%;height:100%}
+.fila{position:absolute;left:0;right:0;top:500px;bottom:0;display:grid;grid-template-columns:400px 340px 430px 430px}
+.fila>div{position:relative;padding:34px 32px}
+.tipo{background:#fff}
+.tipo h2{font-size:62px;white-space:nowrap;margin-bottom:14px}
+.tipo p{font-size:22px}
+.color{display:grid;grid-template-rows:1fr 1fr 64px;padding:0!important;font-size:20px}
+.color span{padding:16px 22px;display:flex;justify-content:space-between;align-items:flex-end}
+.oscuro{background:var(--tinta)}
+.centro{display:grid;place-items:center}
+.simbolos{background:#fff;display:flex;align-items:center;justify-content:center;gap:28px}
+.simbolos img{border-radius:50%}
+</style>
+</head>
+<body>
+<section class="canvas" data-formato="horizontal" data-name="lamina-marca">
+  <div class="logo"></div>
+  <div class="fila">
+    <div class="tipo"><h2>Tensa,<br>no gritona</h2><p>Hanken Grotesk 700 para títulos y 400 para leer. El texto va en el vacío que deja la cuerda.</p></div>
+    <div class="color">
+      <span style="background:var(--papel)"><b>papel</b>#f1f2f0</span>
+      <span style="background:var(--tinta);color:var(--papel)"><b>tinta</b>#121212</span>
+      <span style="background:var(--cuerda);font-weight:700">cuerda <span style="padding:0;font-weight:400">#ff3d14</span></span>
+    </div>
+    <div class="simbolos"><img src="../../logos/tilinte-perfil.png" width="210" alt=""><img src="../../logos/tilinte-perfil.png" width="72" alt=""><img src="../../logos/tilinte-perfil.png" width="32" alt=""></div>
+    <div class="oscuro centro"><img src="../../logos/tilinte-claro.svg" width="330" alt=""></div>
+  </div>
+</section>
+<script src="../../cuerda.js"></script>
+<script>
+document.querySelector(".logo").innerHTML = cuerda({ desde: -2000, hasta: 5000, caja: [-1510, -1230, 5267, 1580] });
+</script>
+</body>
+</html>

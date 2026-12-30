@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>compartir</title>
+<link rel="stylesheet" href="../../../../base/lienzo.css">
+<link rel="stylesheet" href="../../marca.css">
+<style>
+.canvas{background:var(--tinta);color:var(--papel)}
+.logo{position:absolute;inset:0}
+.logo svg{width:100%;height:100%}
+h1{position:absolute;left:700px;top:60px;font-size:46px}
+</style>
+</head>
+<body>
+<section class="canvas" data-formato="portada-github" data-name="compartir">
+  <div class="logo"></div>
+  <h1>Diseña con IA<br>sin saber programar.<br>Tú jalas la cuerda.</h1>
+</section>
+<script src="../../cuerda.js"></script>
+<script>
+document.querySelector(".logo").innerHTML = cuerda({ sube: 500, desde: -500, hasta: 2700, tinta: "#f1f2f0", caja: [-290, -1310, 2820, 1410] });
+</script>
+</body>
+</html>

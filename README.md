@@ -1,8 +1,12 @@
-# Estudio de diseño
+# Tilinte
 
-Diseña con inteligencia artificial: flyers, afiches, redes, tarjetas, presentaciones, logos, rebranding y video. Tú explicas lo que necesitas y opinas; la IA propone ideas, las dibuja y te entrega los archivos.
+<img src="docs/portada.png" alt="Tilinte: una cuerda naranja cruza la imagen, une las dos letras t y la letra l la empuja hacia arriba. Estudio abierto para diseñar con IA. Tú jalas la cuerda.">
+
+**Estudio de diseño gratuito y abierto.** Diseña con inteligencia artificial: flyers, afiches, redes, tarjetas, presentaciones, logos, rebranding y video. Tú explicas lo que necesitas y opinas; la IA propone ideas, las dibuja y te entrega los archivos.
 
 **No necesitas saber programar.**
+
+*Tilinte* se dice en Centroamérica de lo que está tenso, como una cuerda bien estirada.
 
 <p>
   <img src="docs/flyer.png" height="380" alt="Flyer con la palabra RUIDO en letras enormes que vibran; la O es un ojo amarillo">
@@ -61,7 +65,7 @@ Cuando veas **¡Listo!**, terminaste.
 
 ## Diseñar
 
-Abre **Abrir estudio**, dentro de la carpeta. En Linux está en el menú de aplicaciones. La primera vez, tu IA te pedirá iniciar sesión y permiso para trabajar en la carpeta. Después, escribe lo que quieres, como se lo dirías a un colega:
+Abre **Abrir Tilinte**, dentro de la carpeta. En Linux está en el menú de aplicaciones. La primera vez, tu IA te pedirá iniciar sesión y permiso para trabajar en la carpeta. Después, escribe lo que quieres, como se lo dirías a un colega:
 
 > Registra esta marca: https://ejemplo.com
 

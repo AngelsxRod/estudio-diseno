@@ -7,7 +7,7 @@ $version = '26.15.1'
 
 function Salir($mensaje) { Write-Host "`n  $mensaje" -ForegroundColor Red; exit 1 }
 
-Write-Host "`n  Estudio de diseño: instalación`n  Tarda unos minutos. No cierres esta ventana.`n"
+Write-Host "`n  Tilinte: instalación`n  Tarda unos minutos. No cierres esta ventana.`n"
 if (-not [Environment]::Is64BitOperatingSystem) { Salir 'Se necesita un Windows de 64 bits.' }
 
 $destino = Join-Path $PSScriptRoot '.herramientas\node'

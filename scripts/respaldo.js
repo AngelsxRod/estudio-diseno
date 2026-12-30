@@ -10,7 +10,7 @@ const origen = join(RAIZ, "marcas");
 const destino = resolve(process.argv[2] ?? join(homedir(), "Respaldos del estudio"));
 if (destino === RAIZ || destino.startsWith(RAIZ + sep)) salir("Elige una carpeta fuera del estudio: si se borra el estudio, se perdería también el respaldo.");
 const marcas = readdirSync(origen, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && !["_plantilla", "ejemplo-zanate"].includes(d.name)).map((d) => d.name);
+  .filter((d) => d.isDirectory() && !["_plantilla", "ejemplo-zanate", "tilinte"].includes(d.name)).map((d) => d.name);
 if (!marcas.length) salir("Todavía no hay marcas que respaldar.");
 const archivos = marcas.flatMap((m) => readdirSync(join(origen, m), { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && f.name !== ".DS_Store").map((f) => join(f.parentPath, f.name)));

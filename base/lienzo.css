@@ -15,6 +15,7 @@ img,svg{display:block;max-width:100%}
 [data-formato="horizontal"]{width:1600px;height:900px}
 [data-formato="miniatura"]{width:1280px;height:720px}
 [data-formato="diapositiva"]{width:1920px;height:1080px}
+[data-formato="portada-github"]{width:1280px;height:640px}
 [data-formato="portada-linkedin"]{width:1584px;height:396px}
 [data-formato="portada-facebook"]{width:1640px;height:624px}
 [data-formato="portada-youtube"]{width:2560px;height:1440px}

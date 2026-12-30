@@ -111,11 +111,12 @@ test("cada skill está completa y enlazada para Claude Code", () => {
   }
 });
 
-test("las marcas no se suben, salvo la plantilla y el ejemplo", { skip: !existsSync(join(RAIZ, ".git")) }, () => {
+test("las marcas no se suben, salvo la plantilla, el ejemplo y la del proyecto", { skip: !existsSync(join(RAIZ, ".git")) }, () => {
   const ignora = (ruta) => spawnSync("git", ["check-ignore", "-q", "--no-index", ruta], { cwd: RAIZ }).status === 0;
   assert.ok(ignora("marcas/un-cliente/MARCA.md"));
   assert.ok(!ignora("marcas/_plantilla/MARCA.md"));
   assert.ok(!ignora("marcas/ejemplo-zanate/MARCA.md"));
+  assert.ok(!ignora("marcas/tilinte/MARCA.md"));
 });
 
 test("el respaldo guarda las marcas completas", () => {
